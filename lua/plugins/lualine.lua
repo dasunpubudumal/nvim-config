@@ -11,7 +11,20 @@ return {
       },
       sections = {
         lualine_a = { { "mode", separator = { left = "" }, right_padding = 2 } },
-        lualine_b = { "branch", "diff", "diagnostics" },
+        lualine_b = {
+          {
+            "branch",
+            fmt = function(str)
+              local max = 20
+              if vim.fn.strchars(str) > max then
+                return vim.fn.strcharpart(str, 0, max - 1) .. "…"
+              end
+              return str
+            end,
+          },
+          "diff",
+          "diagnostics",
+        },
         lualine_c = { "filename" },
         lualine_x = { "lsp_status", "fileformat", "filetype" },
         lualine_y = { "progress" },

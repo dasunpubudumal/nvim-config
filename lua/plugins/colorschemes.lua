@@ -66,6 +66,7 @@ return {
   {
     "thesimonho/kanagawa-paper.nvim",
     lazy = false,
+    name = "kanagawa-paper",
     priority = 1000,
     config = function()
       require("kanagawa-paper").setup({
@@ -139,6 +140,7 @@ return {
   {
     "webhooked/kanso.nvim",
     lazy = false,
+    name = "kanso",
     priority = 1000,
     config = function()
       require("kanso").setup({
@@ -244,10 +246,10 @@ return {
     priority = 1000,
     -- Load (and run setup for) the recipe's themes first, so converge reads the
     -- transparent catppuccin rather than its defaults
-    dependencies = { "catppuccin", "gruber-darker-renaissance" },
+    dependencies = { "catppuccin", "rose-pine" },
     config = function()
       require("converge").setup({
-        recipe = { ui = "catppuccin", syntax = "gruber-darker-renaissance" },
+        recipe = { ui = "catppuccin", syntax = "rose-pine" },
       })
       vim.cmd.colorscheme("converge")
     end,
