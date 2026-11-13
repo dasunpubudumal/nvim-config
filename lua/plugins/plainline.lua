@@ -1,7 +1,6 @@
 return {
   {
     "eduardo-antunes/plainline",
-    enabled = false,
     config = function()
       require("plainline").setup({
         sections = {

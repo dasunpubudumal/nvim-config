@@ -190,6 +190,7 @@ return {
   { "bufferline.nvim", enabled = false },         -- a LazyVim default; the plugin's short name also works
   { "sschleemilch/slimline.nvim", enabled = false },
   { "folke/flash.nvim", enabled = false },
+  { "nvim-lualine/lualine.nvim", enabled = false },
 }
 ```
 
@@ -200,8 +201,8 @@ This lets you keep a plugin's config file around (e.g. `hardtime.lua`, `slimline
 | bufferline.nvim | `disabled.lua` | LazyVim default |
 | flash.nvim | `disabled.lua` | LazyVim default |
 | hardtime.nvim | `disabled.lua` | Config kept in `hardtime.lua` |
-| slimline.nvim | `disabled.lua` | Config kept in `slimline.lua`; lualine is the statusline |
-| plainline | `plainline.lua` (`enabled = false`) | Alternative statusline |
+| slimline.nvim | `disabled.lua` | Config kept in `slimline.lua` |
+| lualine.nvim | `disabled.lua` | Config kept in `lualine.lua`; plainline is the statusline |
 | smear-cursor.nvim | `smear.lua` (`enabled = false`) | Also skipped in Neovide, which has its own cursor effect |
 
 - **Disable a plugin:** add `{ "author/plugin", enabled = false }` to `disabled.lua` and restart Neovim.

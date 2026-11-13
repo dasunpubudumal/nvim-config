@@ -36,6 +36,7 @@ vim.keymap.set(
   '<Cmd>lua require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")<CR>',
   { silent = true }
 )
+
 -- Example keymaps
 vim.keymap.set("n", "<leader>t", vim.diagnostic.open_float)
 
