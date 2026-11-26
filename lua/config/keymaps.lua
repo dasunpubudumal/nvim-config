@@ -4,6 +4,12 @@
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<leader>uw', function()
+  vim.wo.wrap = not vim.wo.wrap
+  print 'Wrap toggled.'
+end, { desc = '[T]oggle line [w]rap' })
+--- Mapping <leader>uI to view syntax tree.
+vim.keymap.set('n', '<leader>uI', '<cmd>:InspectTree<CR>')
 
 -- Diagnostic Config & Keymaps
 --  See `:help vim.diagnostic.Opts`
