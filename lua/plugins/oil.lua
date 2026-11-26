@@ -23,6 +23,7 @@ end
 local function new_git_status()
   return setmetatable({}, {
     __index = function(self, key)
+      local in_repo = vim.system({ 'git', 'rev-parse', '--is-inside-work-tree' }, { cwd = key, text = true }):wait().code == 0
       local ignore_proc = vim.system({ 'git', 'ls-files', '--ignored', '--exclude-standard', '--others', '--directory' }, {
         cwd = key,
         text = true,
@@ -32,6 +33,7 @@ local function new_git_status()
         text = true,
       })
       local ret = {
+        in_repo = in_repo,
         ignored = parse_output(ignore_proc),
         tracked = parse_output(tracked_proc),
       }
@@ -68,6 +70,8 @@ return {
           local is_dotfile = vim.startswith(name, '.') and name ~= '..'
           -- if no local directory (e.g. for ssh connections), just hide dotfiles
           if not dir then return is_dotfile end
+          -- outside a git repo, show everything (including dotfiles)
+          if not git_status[dir].in_repo then return false end
           -- dotfiles are considered hidden unless tracked
           if is_dotfile then
             return not git_status[dir].tracked[name]

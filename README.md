@@ -1,367 +1,187 @@
-# kickstart.nvim
+# nvim config
 
-## Introduction
+My personal Neovim configuration. It started from
+[kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), then was converted
+from `vim.pack` to [lazy.nvim](https://github.com/folke/lazy.nvim) and split into
+one file per plugin.
 
-A starting point for Neovim that is:
+Requires **Neovim 0.12+**.
 
-* Small
-* Single-file
-* Completely Documented
+## Layout
 
-**NOT** a Neovim distribution, but instead a starting point for your configuration.
+```
+~/.config/nvim/
+├── init.lua                 loads the modules below, in order
+├── lazy-lock.json           pinned plugin versions (commit this)
+└── lua/
+    ├── config/
+    │   ├── options.lua      leader keys and editor options (must load before plugins)
+    │   ├── keymaps.lua      basic keymaps and diagnostic config
+    │   ├── autocmds.lua     basic autocommands (highlight on yank)
+    │   └── lazy.lua         installs lazy.nvim and loads every plugin
+    ├── plugins/             one file per plugin, each returning a lazy.nvim spec
+    └── kickstart/
+        ├── health.lua       `:checkhealth kickstart`
+        └── plugins/         optional kickstart examples, enabled in lua/config/lazy.lua
+```
 
-## Installation
+## Requirements
 
-### Install Neovim
+- `git`, `make`, `unzip` and a C compiler (for telescope-fzf-native, LuaSnip and treesitter)
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (Telescope `find_files` and live grep)
+- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) (to build parsers)
+- A [Nerd Font](https://www.nerdfonts.com/) (`vim.g.have_nerd_font = true` in `lua/config/options.lua`)
+- [lazygit](https://github.com/jesseduffield/lazygit) (for `<leader>gg`)
+- Language tooling: `go` for gopls, `npm`/`node` for pyright. Mason installs the servers themselves.
 
-Kickstart.nvim targets *only* the latest
-['stable'](https://github.com/neovim/neovim/releases/tag/stable) and latest
-['nightly'](https://github.com/neovim/neovim/releases/tag/nightly) of Neovim.
-If you are experiencing issues, please make sure you have at least the latest
-stable version. Most likely, you want to install neovim via a [package
-manager](https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package).
-To check your neovim version, run `nvim --version` and make sure it is not
-below the latest
-['stable'](https://github.com/neovim/neovim/releases/tag/stable) version. If
-your chosen install method only gives you an outdated version of neovim, find
-alternative [installation methods below](#alternative-neovim-installation-methods).
-
-### Install External Dependencies
-
-External Requirements:
-- Basic utils: `git`, `make`, `unzip`, C Compiler (`gcc`)
-- [ripgrep](https://github.com/BurntSushi/ripgrep#installation),
-  [fd-find](https://github.com/sharkdp/fd#installation)
-- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md#installation)
-- Clipboard tool (xclip/xsel/win32yank or other depending on the platform)
-- A [Nerd Font](https://www.nerdfonts.com/): optional, provides various icons
-  - if you have it set `vim.g.have_nerd_font` in `init.lua` to true
-- Emoji fonts (Ubuntu only, and only if you want emoji!) `sudo apt install fonts-noto-color-emoji`
-- Language Setup:
-  - If you want to write Typescript, you need `npm`
-  - If you want to write Golang, you will need `go`
-  - etc.
-
-> [!NOTE]
-> See [Install Recipes](#Install-Recipes) for additional Windows and Linux specific notes
-> and quick install snippets
-
-### Install Kickstart
-
-> [!NOTE]
-> [Backup](#FAQ) your previous configuration (if any exists)
-
-Neovim's configurations are located under the following paths, depending on your OS:
-
-| OS | PATH |
-| :- | :--- |
-| Linux, MacOS | `$XDG_CONFIG_HOME/nvim`, `~/.config/nvim` |
-| Windows (cmd)| `%localappdata%\nvim\` |
-| Windows (powershell)| `$env:LOCALAPPDATA\nvim\` |
-
-#### Recommended Step
-
-Create your own copy of this repo using GitHub's
-["Use this template"](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
-button so that you have your own copy that you can modify, then install by
-cloning your new repo to your machine using one of the commands below,
-depending on your OS.
-
-Alternatively, you can [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
-this repo if you prefer an easy upstream sync path (e.g., keeping your config
-on a separate branch and fast-forwarding `master` from upstream). See the
-[discussion in #1740](https://github.com/nvim-lua/kickstart.nvim/issues/1740)
-for the tradeoffs between the two approaches.
-
-> [!NOTE]
-> Your repo's URL will be something like this:
-> `https://github.com/<your_github_username>/kickstart.nvim.git`
-
-You likely want to remove `nvim-pack-lock.json` from your repo's `.gitignore`
-file too - it's ignored in the kickstart repo to make maintenance easier, but
-it's recommended to track it in version control (see `:help vim.pack-lockfile`).
-
-#### Clone kickstart.nvim
-
-> [!NOTE]
-> If following the recommended step above (i.e., creating your own repo from
-> the template or fork), replace `nvim-lua` with `<your_github_username>`
-> in the commands below
-
-<details><summary> Linux and Mac </summary>
+On macOS:
 
 ```sh
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
+brew install neovim git ripgrep tree-sitter-cli lazygit
+brew install --cask font-jetbrains-mono-nerd-font
 ```
 
-</details>
-
-<details><summary> Windows </summary>
-
-If you're using `cmd.exe`:
-
-```
-git clone https://github.com/nvim-lua/kickstart.nvim.git "%localappdata%\nvim"
-```
-
-If you're using `powershell.exe`
-
-```
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${env:LOCALAPPDATA}\nvim"
-```
-
-</details>
-
-### Post Installation
-
-Start Neovim
+## Install
 
 ```sh
+git clone <your-repo-url> ~/.config/nvim
 nvim
 ```
 
-That's it! `vim.pack` will install all the plugins from your config. Use
-`:lua vim.pack.update(nil, { offline = true })` to inspect plugin state and
-`:lua vim.pack.update()` to fetch updates (`:write` applies updates, `:quit`
-cancels them).
+On first start lazy.nvim installs itself and every plugin, Mason installs the
+language servers, and treesitter downloads its parsers. Run `:checkhealth` if
+something looks wrong.
 
-#### Read The Friendly Documentation
+To try it without replacing an existing config, clone it under another name and
+pick it with `NVIM_APPNAME`:
 
-Read through the `init.lua` file in your configuration folder for more
-information about extending and exploring Neovim. That also includes
-examples of adding popularly requested plugins.
+```sh
+git clone <your-repo-url> ~/.config/nvim-kickstart
+NVIM_APPNAME=nvim-kickstart nvim
+```
 
-> [!NOTE]
-> For more information about a particular plugin check its repository's documentation.
+## Plugins
 
+| File | Plugin(s) | What it does |
+| --- | --- | --- |
+| `colorscheme.lua` | rose-pine (active, transparent), tokyonight (installed, not loaded) | Colorscheme |
+| `mini.lua` | mini.nvim | Icons, statusline, `mini.ai` text objects, `mini.surround` |
+| `which-key.lua` | which-key.nvim | Pops up pending keymaps |
+| `gitsigns.lua` | gitsigns.nvim | Git signs in the gutter, hunk actions |
+| `lazygit.lua` | lazygit.nvim | lazygit in a floating window (loads on first use) |
+| `oil.lua` | oil.nvim | Edit directories like buffers. Hides gitignored files and untracked dotfiles |
+| `telescope.lua` | telescope.nvim, telescope-fzf-native | Fuzzy finder |
+| `lsp.lua` | nvim-lspconfig, mason, mason-lspconfig, mason-tool-installer, fidget | Language servers: `gopls`, `pyright`, `lua_ls`, `stylua` |
+| `conform.lua` | conform.nvim | Formatting. Formats on save for Lua, Python (ruff) and JSON |
+| `blink-cmp.lua` | blink.cmp | Autocompletion |
+| `luasnip.lua` | LuaSnip | Snippet engine used by blink.cmp |
+| `treesitter.lua` | nvim-treesitter (`main` branch) | Highlighting and indentation. Missing parsers install automatically when you open a file |
+| `todo-comments.lua` | todo-comments.nvim | Highlights `TODO`, `NOTE`, `FIX`… in comments |
+| `guess-indent.lua` | guess-indent.nvim | Detects indentation per file |
+| `kickstart/plugins/autopairs.lua` | nvim-autopairs | Auto-closes brackets and quotes |
 
-### Getting Started
+Optional kickstart examples, off by default. Enable them by uncommenting their
+line in `lua/config/lazy.lua`: `debug` (nvim-dap for Go), `indent_line`, `lint`
+(nvim-lint) and `neo-tree`.
 
-[The Only Video You Need to Get Started with Neovim](https://youtu.be/m8C0Cq9Uv9o)
+## Keymaps
 
-### FAQ
+Leader is `<Space>`. Press it and wait to see everything in which-key.
 
-* What should I do if I already have a pre-existing Neovim configuration?
-  * You should back it up and then delete all associated files.
-  * This includes your existing init.lua and the Neovim files in `~/.local`
-    which can be deleted with `rm -rf ~/.local/share/nvim/`
-* Can I keep my existing configuration in parallel to kickstart?
-  * Yes! You can use [NVIM_APPNAME](https://neovim.io/doc/user/starting.html#%24NVIM_APPNAME)`=nvim-NAME`
-    to maintain multiple configurations. For example, you can install the kickstart
-    configuration in `~/.config/nvim-kickstart` and create an alias:
-    ```
-    alias nvim-kickstart='NVIM_APPNAME="nvim-kickstart" nvim'
-    ```
-    When you run Neovim using `nvim-kickstart` alias it will use the alternative
-    config directory and the matching local directory
-    `~/.local/share/nvim-kickstart`. You can apply this approach to any Neovim
-    distribution that you would like to try out.
-* What if I want to "uninstall" this configuration:
-  * Remove your config directory and local data directory (for example,
-    `~/.config/nvim` and `~/.local/share/nvim`).
-* Why is the kickstart `init.lua` a single file? Wouldn't it make sense to split it into multiple files?
-  * The main purpose of kickstart is to serve as a teaching tool and a reference
-    configuration that someone can easily use to `git clone` as a basis for their own.
-    As you progress in learning Neovim and Lua, you might consider splitting `init.lua`
-    into smaller parts. A fork of kickstart that does this while maintaining the
-    same functionality is available here:
-    * [kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim)
-  * Discussions on this topic can be found here:
-    * [Restructure the configuration](https://github.com/nvim-lua/kickstart.nvim/issues/218)
-    * [Reorganize init.lua into a multi-file setup](https://github.com/nvim-lua/kickstart.nvim/pull/473)
+| Keys | Action |
+| --- | --- |
+| `<leader>ff` | Find files (includes hidden files, skips `.git`) |
+| `<leader>fg` / `<leader>/` | Live grep |
+| `<leader>fb` | Buffers |
+| `<leader>fh` | Search help |
+| `<Tab>` (Telescope normal mode) | Jump between the prompt and the preview |
+| `-` | Open the parent directory in oil |
+| `<leader>gg` | LazyGit |
+| `<leader>f` | Format buffer |
+| `<leader>q` | Diagnostics to the location list |
+| `[d` / `]d` | Previous / next diagnostic (opens a float) |
+| `]c` / `[c` | Next / previous git hunk |
+| `<leader>h…` | Git hunk actions: `s`tage, `r`eset, `p`review, `b`lame, `d`iff… |
+| `<leader>tb` / `<leader>tw` | Toggle line blame / word diff |
+| `gd` | LSP go to definition (`<C-t>` or `<C-o>` to jump back) |
+| `grn` / `gra` / `grD` | LSP rename / code action / declaration |
+| `grr` / `gri` / `grt` / `gO` | LSP references / implementation / type definition / document symbols (Neovim built-ins) |
+| `<C-h/j/k/l>` | Move between windows |
+| `<Esc><Esc>` | Leave terminal mode |
+| `<C-y>` | Accept completion (blink.cmp `default` preset) |
 
-### Install Recipes
+## Common tasks
 
-Below you can find OS specific install instructions for Neovim and dependencies.
-
-After installing all the dependencies continue with the [Install Kickstart](#install-kickstart) step.
-
-#### Windows Installation
-
-<details><summary>Windows with Microsoft C++ Build Tools and CMake</summary>
-Kickstart's default config is make-only for `telescope-fzf-native.nvim`.
-If `make` is unavailable, the plugin is skipped.
-
-Recommended: install `make` (see the chocolatey section below).
-
-If you want a CMake-only setup, customize `init.lua` in two places:
-
-1. Include `telescope-fzf-native.nvim` when `cmake` is available:
+**Add a plugin.** Create a file in `lua/plugins/` that returns a spec. It is
+picked up automatically:
 
 ```lua
-if vim.fn.executable 'make' == 1 or vim.fn.executable 'cmake' == 1 then
-  table.insert(plugins, gh 'nvim-telescope/telescope-fzf-native.nvim')
-end
+-- lua/plugins/example.lua
+return {
+  'owner/repo',
+  opts = {}, -- passed to require('repo').setup(opts)
+}
 ```
 
-2. In the `PackChanged` hook, use CMake when `make` is unavailable:
+Anything that calls `require('<plugin>')` must go inside `config = function() … end`
+(or `opts`), never at the top of the file. lazy.nvim reads these files before it
+loads any plugin, so a top-level `require` fails with `module '…' not found`.
 
-```lua
-if name == 'telescope-fzf-native.nvim' then
-  if vim.fn.executable 'make' == 1 then
-    run_build(name, { 'make' }, ev.data.path)
-  elseif vim.fn.executable 'cmake' == 1 then
-    run_build(name, { 'cmake', '-S.', '-Bbuild', '-DCMAKE_BUILD_TYPE=Release' }, ev.data.path)
-    run_build(name, { 'cmake', '--build', 'build', '--config', 'Release', '--target', 'install' }, ev.data.path)
-  end
-  return
-end
+To turn a plugin off without deleting its file, add `enabled = false`.
+
+**Add a language server.** Add it to the `servers` table in `lua/plugins/lsp.lua`.
+Mason installs it on the next start.
+
+**Format on save for another filetype.** Add it to `enabled_filetypes` in
+`lua/plugins/conform.lua`, and to `formatters_by_ft` if it needs an external formatter.
+
+**Update plugins.** Run `:Lazy update`, then commit `lazy-lock.json`. Run `:Lazy`
+to see plugin status, and `:Mason` for language servers and tools.
+
+## Documentation
+
+- `:help lazy.nvim.txt`: plugin specs, lazy-loading, `:Lazy` commands
+- `:help <plugin>`, for example `:help oil`, `:help telescope.builtin`, `:help MiniStatusline`
+- `:help 'statusline'`: the `%l`, `%L`, `%v`… codes used in `lua/plugins/mini.lua`
+- `<leader>fh`: fuzzy search all help tags
+- [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim): the original, heavily commented config this one grew from
+
+## Switching back to the old LazyVim config
+
+The previous LazyVim-based config is kept on this machine under the app name
+`nvim-lazyvim`:
+
+| What | Path |
+| --- | --- |
+| Config | `~/.config/nvim-lazyvim` |
+| Plugins, Mason tools | `~/.local/share/nvim-lazyvim` |
+| State (undo, shada) | `~/.local/state/nvim-lazyvim` |
+| Cache | `~/.cache/nvim-lazyvim` |
+
+Run it alongside this config:
+
+```sh
+NVIM_APPNAME=nvim-lazyvim nvim
 ```
 
-See `telescope-fzf-native` documentation for [build details](https://github.com/nvim-telescope/telescope-fzf-native.nvim#installation).
-</details>
-<details><summary>Windows with gcc/make using chocolatey</summary>
-Alternatively, one can install gcc and make which don't require changing the config,
-the easiest way is to use choco:
+Make it the default again (close all Neovim instances first):
 
-1. install [chocolatey](https://chocolatey.org/install)
-either follow the instructions on the page or use winget,
-run in cmd as **admin**:
-```
-winget install --accept-source-agreements chocolatey.chocolatey
-```
+```sh
+# set this config aside
+mv ~/.config/nvim       ~/.config/nvim-kickstart
+mv ~/.local/share/nvim  ~/.local/share/nvim-kickstart
+mv ~/.local/state/nvim  ~/.local/state/nvim-kickstart
+mv ~/.cache/nvim        ~/.cache/nvim-kickstart
 
-2. install all requirements using choco, exit the previous cmd and
-open a new one so that choco path is set, and run in cmd as **admin**:
-```
-choco install -y neovim git ripgrep wget fd unzip gzip mingw make tree-sitter
-```
-</details>
-<details><summary>WSL (Windows Subsystem for Linux)</summary>
-
-```
-wsl --install
-wsl
-sudo add-apt-repository ppa:neovim-ppa/unstable -y
-sudo apt update
-sudo apt install make gcc ripgrep fd-find tree-sitter-cli unzip git xclip neovim
-```
-</details>
-
-#### Linux Install
-<details><summary>Ubuntu Install Steps</summary>
-
-```
-sudo add-apt-repository ppa:neovim-ppa/unstable -y
-sudo apt update
-sudo apt install make gcc ripgrep fd-find tree-sitter-cli unzip git xclip neovim
-```
-</details>
-<details><summary>Debian Install Steps</summary>
-
-```
-sudo apt update
-sudo apt install make gcc ripgrep fd-find tree-sitter-cli unzip git xclip curl
-
-# Now we install nvim
-curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
-sudo rm -rf /opt/nvim-linux-x86_64
-sudo mkdir -p /opt/nvim-linux-x86_64
-sudo chmod a+rX /opt/nvim-linux-x86_64
-sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
-
-# make it available in /usr/local/bin, distro installs to /usr/bin
-sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/
-```
-</details>
-<details><summary>Fedora Install Steps</summary>
-
-```
-sudo dnf install -y gcc make git ripgrep fd-find tree-sitter-cli unzip neovim
-```
-</details>
-
-<details><summary>Arch Install Steps</summary>
-
-```
-sudo pacman -S --noconfirm --needed gcc make git ripgrep fd tree-sitter-cli unzip neovim
-```
-</details>
-
-<details><summary>Alpine Install Steps</summary>
-
-> [!CAUTION]
-> Neovim works fine on Alpine, but some tooling appears incompatible with musl
-> (lua-language-server, etc., check `:Mason` or `:MasonLog`).
-> Quickfix Lua-LSP-Support: `:%s/lua_ls/emmylua_ls`
-
-```shell
-sudo apk add gcc make git fd ripgrep tree-sitter-cli unzip bash gzip curl musl-dev neovim-doc neovim
+# restore LazyVim
+mv ~/.config/nvim-lazyvim       ~/.config/nvim
+mv ~/.local/share/nvim-lazyvim  ~/.local/share/nvim
+mv ~/.local/state/nvim-lazyvim  ~/.local/state/nvim
+mv ~/.cache/nvim-lazyvim        ~/.cache/nvim
 ```
 
-</details>
+After that, this config still runs with `NVIM_APPNAME=nvim-kickstart nvim`.
 
-### Alternative neovim installation methods
+## License
 
-For some systems it is not unexpected that the [package manager installation
-method](https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package)
-recommended by neovim is significantly behind. If that is the case for you,
-pick one of the following methods that are known to deliver fresh neovim versions very quickly.
-They have been picked for their popularity and because they make installing and updating
-neovim to the latest versions easy. You can also find more detail about the
-available methods being discussed
-[here](https://github.com/nvim-lua/kickstart.nvim/issues/1583).
-
-
-<details><summary>Bob</summary>
-
-[Bob](https://github.com/MordechaiHadad/bob) is a Neovim version manager for
-all platforms. Simply install
-[rustup](https://rust-lang.github.io/rustup/installation/other.html),
-and run the following commands:
-
-```bash
-rustup default stable
-rustup update stable
-cargo install bob-nvim
-bob use stable
-```
-
-</details>
-
-<details><summary>Homebrew</summary>
-
-[Homebrew](https://brew.sh) is a package manager popular on Mac and Linux.
-Simply install using [`brew install`](https://formulae.brew.sh/formula/neovim).
-
-</details>
-
-<details><summary>Flatpak</summary>
-
-Flatpak is a package manager for applications that allows developers to package their applications
-just once to make it available on all Linux systems. Simply [install flatpak](https://flatpak.org/setup/)
-and setup [flathub](https://flathub.org/setup) to [install neovim](https://flathub.org/apps/io.neovim.nvim).
-
-</details>
-
-<details><summary>asdf and mise-en-place</summary>
-
-[asdf](https://asdf-vm.com/) and [mise](https://mise.jdx.dev/) are tool version managers,
-mostly aimed towards project-specific tool versioning. However both support managing tools
-globally in the user-space as well:
-
-<details><summary>mise</summary>
-
-[Install mise](https://mise.jdx.dev/getting-started.html), then run:
-
-```bash
-mise plugins install neovim
-mise use neovim@stable
-```
-
-</details>
-
-<details><summary>asdf</summary>
-
-[Install asdf](https://asdf-vm.com/guide/getting-started.html), then run:
-
-```bash
-asdf plugin add neovim
-asdf install neovim stable
-asdf set neovim stable --home
-asdf reshim neovim
-```
-
-</details>
-
-</details>
+MIT, inherited from kickstart.nvim. See [LICENSE.md](LICENSE.md).

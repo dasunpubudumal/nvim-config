@@ -47,7 +47,6 @@ require('lazy').setup({
     -- require 'kickstart.plugins.debug',
     -- require 'kickstart.plugins.indent_line',
     -- require 'kickstart.plugins.lint',
-    require 'kickstart.plugins.autopairs',
     -- require 'kickstart.plugins.neo-tree',
   },
   -- Use your colorscheme while lazy.nvim installs plugins on first start

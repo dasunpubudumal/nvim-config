@@ -63,6 +63,11 @@ return {
         --  For example, in C this would take you to the header.
         map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
+        -- Jump to the definition of the word under your cursor.
+        --  This is where a variable was first declared, or where a function is defined, etc.
+        --  To jump back, press <C-t> (or <C-o>).
+        map('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
+
         -- The following two autocommands are used to highlight references of the
         -- word under your cursor when your cursor rests there for a little while.
         --    See `:help CursorHold` for information about when this is executed
@@ -107,7 +112,25 @@ return {
     local servers = {
       -- clangd = {},
       gopls = {},
-      pyright = {},
+      pyright = {
+        -- Point pyright at the project's virtualenv so third-party imports resolve,
+        -- regardless of whether nvim was started with the venv activated.
+        on_init = function(client)
+          local candidates = {}
+          if client.root_dir then
+            table.insert(candidates, client.root_dir .. '/.venv/bin/python')
+            table.insert(candidates, client.root_dir .. '/venv/bin/python')
+          end
+          if vim.env.VIRTUAL_ENV then table.insert(candidates, vim.env.VIRTUAL_ENV .. '/bin/python') end
+          for _, python in ipairs(candidates) do
+            if vim.uv.fs_stat(python) then
+              client.settings = vim.tbl_deep_extend('force', client.settings or {}, { python = { pythonPath = python } })
+              client:notify('workspace/didChangeConfiguration', { settings = client.settings })
+              return
+            end
+          end
+        end,
+      },
       -- tsc = {},
       --
       -- Some languages (like rust) have entire language plugins that can be useful:

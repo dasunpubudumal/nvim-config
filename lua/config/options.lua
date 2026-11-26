@@ -10,6 +10,14 @@ vim.loader.enable()
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- Disable remote-plugin providers we don't use. Without this, opening a Python
+-- file makes ftplugin/python.vim probe for a python3 host with pynvim, which
+-- shells out to Python and stalls startup by ~2.5s.
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_node_provider = 0
+
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
@@ -83,3 +91,5 @@ vim.o.scrolloff = 10
 -- instead raise a dialog asking if you wish to save the current file(s)
 -- See `:help 'confirm'`
 vim.o.confirm = true
+vim.o.tabstop = 4 -- show a tab as 4 columns (LazyVim used 2)
+vim.o.shiftwidth = 0 -- indent by the same width as tabstop
