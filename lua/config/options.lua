@@ -50,6 +50,9 @@ vim.o.breakindent = true
 -- Enable undo/redo changes even after closing and reopening a file
 vim.o.undofile = true
 
+-- Don't create swap files (no more "E325: ATTENTION Found a swap file" prompts)
+vim.o.swapfile = false
+
 -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
 vim.o.ignorecase = true
 vim.o.smartcase = true
@@ -93,3 +96,9 @@ vim.o.scrolloff = 10
 vim.o.confirm = true
 vim.o.tabstop = 4 -- show a tab as 4 columns (LazyVim used 2)
 vim.o.shiftwidth = 0 -- indent by the same width as tabstop
+
+-- Hide the command-line row below the statusline (removes the blank gap at the bottom).
+-- ui2 (experimental, nvim 0.12+) shows the cmdline and messages in floating windows
+-- instead, so there are no "Press ENTER" prompts with cmdheight=0.
+vim.o.cmdheight = 0
+require('vim._core.ui2').enable()

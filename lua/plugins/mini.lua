@@ -65,7 +65,21 @@ return {
       return (section_fileinfo(args):gsub(pattern, '', 1))
     end
 
+    -- Truncate long branch names in the git section: "feature/very-long-branch-name" -> "feature/very-long-b…"
+    local max_branch_len = 20
+    ---@diagnostic disable-next-line: duplicate-set-field
+    statusline.section_git = function(args)
+      if statusline.is_truncated(args.trunc_width) then return '' end
+      local branch = vim.b.minigit_summary_string or vim.b.gitsigns_head
+      if branch == nil then return '' end
+      if branch == '' then branch = '-' end
+      if vim.fn.strchars(branch) > max_branch_len then branch = vim.fn.strcharpart(branch, 0, max_branch_len - 1) .. '…' end
+      local icon = args.icon or (vim.g.have_nerd_font and '' or 'Git')
+      return icon .. ' ' .. branch
+    end
+
     -- Enabling pairs.
     require('mini.pairs').setup()
+    require('mini.comment').setup()
   end,
 }

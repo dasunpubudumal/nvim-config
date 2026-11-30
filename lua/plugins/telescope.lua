@@ -47,10 +47,22 @@ return {
               ['<Tab>'] = focus_preview,
             },
           },
+          -- Lua patterns: anchor to whole directory names so `.git/` is hidden
+          -- but `.gitignore`, `.github/`, `.pre-commit-config.yaml` still show.
+          file_ignore_patterns = {
+            '^node_modules/', '/node_modules/',
+            '^%.venv/', '/%.venv/',
+            '^%.git/', '/%.git/',
+          },
         },
         pickers = {
           find_files = {
-            find_command = { 'rg', '--files', '--hidden', '-g', '!.git' },
+            find_command = {
+              'rg', '--files', '--hidden', '--color', 'never', '--no-require-git',
+              '--glob', '!**/.git/*',
+              '--glob', '!**/.venv/*',
+              '--glob', '!**/node_modules/*',
+            },
             layout_config = {
               height = 0.70,
             },
