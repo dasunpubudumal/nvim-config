@@ -110,7 +110,6 @@ return {
     --  See `:help lsp-config` for information about keys and how to configure
     ---@type table<string, vim.lsp.Config>
     local servers = {
-      -- clangd = {},
       gopls = {},
       pyright = {
         -- Point pyright at the project's virtualenv so third-party imports resolve,
@@ -131,13 +130,14 @@ return {
           end
         end,
       },
-      -- tsc = {},
+      -- JavaScript / TypeScript (also handles .jsx/.tsx). Works without a tsconfig/jsconfig too.
+      vtsls = {},
       --
       -- Some languages (like rust) have entire language plugins that can be useful:
       --    https://github.com/mrcjkb/rustaceanvim
       --
       -- But for many setups, the LSP (`rust_analyzer`) will work just fine
-      -- rust_analyzer = {},
+      rust_analyzer = {},
 
       stylua = {}, -- Used to format Lua code
 

@@ -4,13 +4,13 @@
 --  See `:help nvim-treesitter-intro`
 return {
   'nvim-treesitter/nvim-treesitter',
-  -- NOTE: You can also specify a branch or a specific commit
   branch = 'main',
   lazy = false, -- nvim-treesitter does not support lazy-loading
   build = ':TSUpdate',
   config = function()
     -- Ensure basic parsers are installed
-    local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'python', 'go' }
+    local parsers =
+      { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'python', 'go', 'yaml', 'javascript' }
     require('nvim-treesitter').install(parsers)
 
     ---@param buf integer
