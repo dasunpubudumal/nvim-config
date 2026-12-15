@@ -87,6 +87,11 @@ vim.o.inccommand = 'split'
 -- Show which line your cursor is on
 vim.o.cursorline = true
 
+-- Draw a vertical marker at column 80 to show the line length limit.
+--  Use a comma-separated list for several markers (e.g. '80,120'),
+--  or '+1' to follow each buffer's 'textwidth'.
+vim.o.colorcolumn = '80'
+
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.o.scrolloff = 10
 

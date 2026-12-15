@@ -7,7 +7,21 @@
 --
 -- `lazy = true` installs tokyonight without loading it. lazy.nvim loads it if you run `:colorscheme tokyonight`.
 return {
-  { 'Aejkatappaja/cendre', config = function() vim.cmd 'colorscheme cendre' end },
+  {
+    'thesimonho/kanagawa-paper',
+    branch = 'neovim',
+    lazy = false,
+    priority = 1000,
+    opts = {}, -- your configuration
+    config = function(_, opts)
+      require('kanagawa-paper').setup(opts)
+      -- vim.cmd.colorscheme 'kanagawa-paper-ink'
+    end,
+  },
+  {
+    'Aejkatappaja/cendre',
+    -- config = function() vim.cmd 'colorscheme cendre' end,
+  },
   {
     'datsfilipe/vesper.nvim',
     config = function()
@@ -102,18 +116,7 @@ return {
         dim_inactive_windows = false,
         extend_background_behind_borders = true,
       }
-      -- vim.cmd 'colorscheme rose-pine'
-    end,
-  },
-  {
-    'thesimonho/kanagawa-paper',
-    branch = 'neovim',
-    lazy = false,
-    priority = 1000,
-    opts = {}, -- your configuration
-    config = function(_, opts)
-      require('kanagawa-paper').setup(opts)
-      -- vim.cmd.colorscheme 'kanagawa-paper-ink'
+      vim.cmd 'colorscheme rose-pine'
     end,
   },
   {
