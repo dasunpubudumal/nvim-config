@@ -69,6 +69,7 @@ NVIM_APPNAME=nvim-kickstart nvim
 | `which-key.lua` | which-key.nvim | Pops up pending keymaps |
 | `gitsigns.lua` | gitsigns.nvim | Git signs in the gutter, hunk actions |
 | `lazygit.lua` | lazygit.nvim | lazygit in a floating window (loads on first use) |
+| `diffbandit.lua` | diffbandit.nvim | Diff viewer, merge resolver and git UI (status, log, branches, stashes, rebase). Loads on first use; `build` fetches the optional native core |
 | `oil.lua` | oil.nvim | Edit directories like buffers. Hides gitignored files and untracked dotfiles |
 | `telescope.lua` | telescope.nvim, telescope-fzf-native | Fuzzy finder |
 | `lsp.lua` | nvim-lspconfig, mason, mason-lspconfig, mason-tool-installer, fidget | Language servers: `gopls`, `pyright`, `lua_ls`, `stylua` |
@@ -97,6 +98,7 @@ Leader is `<Space>`. Press it and wait to see everything in which-key.
 | `<Tab>` (Telescope normal mode) | Jump between the prompt and the preview |
 | `-` | Open the parent directory in oil |
 | `<leader>gg` | LazyGit |
+| `<leader>j…` | DiffBandit: see [DiffBandit keymaps](#diffbandit-keymaps) |
 | `<leader>f` | Format buffer |
 | `<leader>q` | Diagnostics to the location list |
 | `[d` / `]d` | Previous / next diagnostic (opens a float) |
@@ -109,6 +111,38 @@ Leader is `<Space>`. Press it and wait to see everything in which-key.
 | `<C-h/j/k/l>` | Move between windows |
 | `<Esc><Esc>` | Leave terminal mode |
 | `<C-y>` | Accept completion (blink.cmp `default` preset) |
+
+### DiffBandit keymaps
+
+All under `<leader>j`. Lowercase keys are the everyday ones; uppercase are their
+less common neighbours. `jd`, `jb` and `jf` open the command line for you to type
+the two paths or buffer numbers; the rest run straight away.
+
+| Keys | Command | Action |
+| --- | --- | --- |
+| `<leader>jd` | `:DiffBandit` | Diff two files |
+| `<leader>jb` | `:DiffBanditBuffers` | Diff two buffers |
+| `<leader>jf` | `:DiffBanditFolderDiff` | Diff two folders |
+| `<leader>jp` | `:DiffBanditFromDiff` | Open a diff/patch |
+| `<leader>jO` | `:DiffBanditOrig` | Diff against the original |
+| `<leader>jg` | `:DiffBanditGit` | Git changes |
+| `<leader>jc` | `:DiffBanditGitCurrent` | Git changes, current file |
+| `<leader>jC` | `:DiffBanditCommitPanel` | Commit panel |
+| `<leader>jm` | `:DiffBanditGitMenu` | Git menu |
+| `<leader>jl` | `:DiffBanditGitLog` | Git log |
+| `<leader>jB` | `:DiffBanditGitBranches` | Branches |
+| `<leader>js` | `:DiffBanditGitStashes` | Stashes |
+| `<leader>jr` | `:DiffBanditGitRebase` | Interactive rebase planner |
+| `<leader>jR` | `:DiffBanditGitReflog` | Reflog |
+| `<leader>jJ` | `:DiffBanditJjOps` | jj operation log |
+| `<leader>jv` | `:DiffBanditGitCommit` | View a commit |
+| `<leader>jx` | `:DiffBanditGitCompare` | Compare two refs |
+| `<leader>jo` | `:DiffBanditGitCheckout` | Checkout a branch |
+| `<leader>jM` | `:DiffBanditMerge` | Merge conflict resolver |
+| `<leader>jL` | `:DiffBanditLaunch` | Launch |
+| `<leader>jq` | `:DiffBanditClose` | Close the DiffBandit view |
+| `<leader>jI` | `:DiffBanditInstallNative` | Install the native core |
+| `<leader>jN` | `:DiffBanditNativeStatus` | Native core status |
 
 ## Common tasks
 
