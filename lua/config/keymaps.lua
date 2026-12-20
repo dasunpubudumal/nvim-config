@@ -12,6 +12,31 @@ end, { desc = '[T]oggle line [w]rap' })
 --- Mapping <leader>uI to view syntax tree.
 vim.keymap.set('n', '<leader>uI', '<cmd>:InspectTree<CR>')
 
+--- Terminal Keybindings ---
+--- terminal mode
+vim.keymap.set('t', '<A-h>', '<C-\\><C-N><C-w>h')
+vim.keymap.set('t', '<A-j>', '<C-\\><C-N><C-w>j')
+vim.keymap.set('t', '<A-k>', '<C-\\><C-N><C-w>k')
+vim.keymap.set('t', '<A-l>', '<C-\\><C-N><C-w>l')
+--- insert mode
+vim.keymap.set('i', '<A-h>', '<C-\\><C-N><C-w>h')
+vim.keymap.set('i', '<A-j>', '<C-\\><C-N><C-w>j')
+vim.keymap.set('i', '<A-k>', '<C-\\><C-N><C-w>k')
+vim.keymap.set('i', '<A-l>', '<C-\\><C-N><C-w>l')
+--- normal mode
+vim.keymap.set('n', '<A-h>', '<C-w>h')
+vim.keymap.set('n', '<A-j>', '<C-w>j')
+vim.keymap.set('n', '<A-k>', '<C-w>k')
+vim.keymap.set('n', '<A-l>', '<C-w>k')
+--- open terminal
+vim.keymap.set('n', '<leader>T', function()
+  vim.cmd 'split | term'
+  vim.cmd 'startinsert'
+end, { desc = 'Open horizontal terminal' })
+-- Resize splits in both Normal ("n") and Terminal ("t") modes
+vim.keymap.set({ 'n', 't' }, '<A-Up>', '<Cmd>resize +2<CR>', { desc = 'Increase window height' })
+vim.keymap.set({ 'n', 't' }, '<A-Down>', '<Cmd>resize -2<CR>', { desc = 'Decrease window height' })
+
 -- Diagnostic Config & Keymaps
 --  See `:help vim.diagnostic.Opts`
 vim.diagnostic.config {
