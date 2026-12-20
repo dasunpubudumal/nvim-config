@@ -14,6 +14,7 @@ vim.keymap.set('n', '<leader>uI', '<cmd>:InspectTree<CR>')
 
 --- Terminal Keybindings ---
 --- terminal mode
+vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 vim.keymap.set('t', '<A-h>', '<C-\\><C-N><C-w>h')
 vim.keymap.set('t', '<A-j>', '<C-\\><C-N><C-w>j')
 vim.keymap.set('t', '<A-k>', '<C-\\><C-N><C-w>k')
